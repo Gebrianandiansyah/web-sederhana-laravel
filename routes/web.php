@@ -95,3 +95,7 @@ Route::prefix('laboratorium/laporan')->group(function () {
     Route::get('/pdf', [LaporanLabController::class, 'exportPdf']);
     Route::get('/excel', [LaporanLabController::class, 'exportExcel']);
 });
+
+Route::get('/kontak', function () {
+    return view('kontak');
+});
