@@ -12,7 +12,7 @@ class CekRole
     public function handle(Request $request, Closure $next, string $role): Response
     {
         if (!Auth::check()) {
-            return redirect('/login');
+            return redirect($request->is('perpus/*') ? '/perpus/login' : '/login');
         }
 
         if (Auth::user()->role !== $role) {

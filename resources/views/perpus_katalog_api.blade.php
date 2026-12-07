@@ -79,12 +79,12 @@
             json.data.forEach(buku => {
                 tbody.innerHTML += `
                     <tr>
-                        <td><b>${buku.kode_buku}</b></td>
-                        <td>${buku.judul_buku}</td>
-                        <td>${buku.penulis}</td>
-                        <td>${buku.stok} Eks.</td>
+                        <td><b>${escapeHtml(buku.kode_buku)}</b></td>
+                        <td>${escapeHtml(buku.judul_buku)}</td>
+                        <td>${escapeHtml(buku.penulis)}</td>
+                        <td>${Number(buku.stok)} Eks.</td>
                         <td>
-                            <button class="btn-hapus" onclick="hapusBuku(${buku.id})">Hapus (DELETE)</button>
+                            <button class="btn-hapus" onclick="hapusBuku(${Number(buku.id)})">Hapus (DELETE)</button>
                         </td>
                     </tr>
                 `;
@@ -130,6 +130,12 @@
             const json = await res.json();
             tampilkanPesan(json.pesan, res.ok);
             muatDataBuku();
+        }
+
+        function escapeHtml(teks) {
+            const div = document.createElement('div');
+            div.textContent = String(teks ?? '');
+            return div.innerHTML;
         }
 
         muatDataBuku();

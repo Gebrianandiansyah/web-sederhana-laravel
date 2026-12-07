@@ -22,8 +22,10 @@
             Status Role Kamu:
             @if (Auth::user()->role === 'admin')
                 <span class="badge bg-admin">Administrator</span>
-            @else
+            @elseif (Auth::user()->role === 'mahasiswa')
                 <span class="badge bg-mhs">Mahasiswa</span>
+            @else
+                <span class="badge" style="background: #64748b;">{{ Auth::user()->role }}</span>
             @endif
         </p>
 

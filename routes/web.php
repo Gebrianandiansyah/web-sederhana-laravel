@@ -8,6 +8,7 @@ use App\Http\Controllers\PerpusAuthController;
 use App\Http\Controllers\NilaiAkademikController;
 use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\LaporanLabController;
+use App\Http\Controllers\KeamananController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -98,4 +99,9 @@ Route::prefix('laboratorium/laporan')->group(function () {
 
 Route::get('/kontak', function () {
     return view('kontak');
+});
+
+Route::prefix('lab-keamanan')->group(function () {
+    Route::get('/', [KeamananController::class, 'index']);
+    Route::post('/komentar', [KeamananController::class, 'simpanKomentar']);
 });

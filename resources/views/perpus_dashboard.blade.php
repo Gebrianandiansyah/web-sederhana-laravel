@@ -22,8 +22,10 @@
             Role Aktif:
             @if (Auth::user()->role === 'pustakawan')
                 <span class="badge bg-pustakawan">Pustakawan</span>
-            @else
+            @elseif (Auth::user()->role === 'anggota')
                 <span class="badge bg-anggota">Anggota</span>
+            @else
+                <span class="badge" style="background: #64748b;">{{ Auth::user()->role }}</span>
             @endif
         </p>
 

@@ -79,12 +79,12 @@
             json.data.forEach(mhs => {
                 tbody.innerHTML += `
                     <tr>
-                        <td>${mhs.nim}</td>
-                        <td>${mhs.nama}</td>
-                        <td>${mhs.jurusan}</td>
-                        <td>${mhs.ipk}</td>
+                        <td>${escapeHtml(mhs.nim)}</td>
+                        <td>${escapeHtml(mhs.nama)}</td>
+                        <td>${escapeHtml(mhs.jurusan)}</td>
+                        <td>${escapeHtml(mhs.ipk)}</td>
                         <td>
-                            <button class="btn-hapus" onclick="hapusViaApi(${mhs.id})">Hapus (DELETE)</button>
+                            <button class="btn-hapus" onclick="hapusViaApi(${Number(mhs.id)})">Hapus (DELETE)</button>
                         </td>
                     </tr>
                 `;
@@ -130,6 +130,12 @@
             const json = await res.json();
             tampilkanPesan(json.pesan, res.ok);
             muatDataDariApi();
+        }
+
+        function escapeHtml(teks) {
+            const div = document.createElement('div');
+            div.textContent = String(teks ?? '');
+            return div.innerHTML;
         }
 
         muatDataDariApi();
